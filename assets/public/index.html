@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文件转换服务</title>
+    <link rel="stylesheet" href="/css/github.css">
+</head>
+<body>
+    <div class="app-header">
+        <div class="container">
+            <h1>🔄 文件转换服务</h1>
+            <p>支持 Markdown、DOCX、Excel 文件转换为 HTML</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- 访问信息 -->
+        <div class="qr-section" id="accessInfo">
+            <h3>📱 多设备访问</h3>
+            <p>使用手机扫描二维码或访问以下地址：</p>
+            <ul class="access-urls" id="accessUrls">
+                <li><strong>本地访问:</strong> <a href="#" id="localUrl">加载中...</a></li>
+                <li><strong>局域网访问:</strong> <a href="#" id="networkUrl">加载中...</a></li>
+            </ul>
+            <div class="qr-code" id="qrCode">
+                <p>二维码加载中...</p>
+            </div>
+
+            <!-- 外网访问控制 -->
+            <div class="external-access-section">
+                <h4>🌍 外网访问</h4>
+                <p>让任何人都能通过互联网访问您的服务</p>
+                <div class="ngrok-control">
+                    <button id="ngrokToggle" class="btn">启用外网访问</button>
+                    <span id="ngrokStatus" class="status-indicator status-stopped">未启用</span>
+                </div>
+                <div id="ngrokInfo" class="ngrok-info" style="display: none;">
+                    <p><strong>外网地址:</strong> <a id="publicUrl" href="#" target="_blank">-</a></p>
+                    <div id="publicQRCode"></div>
+                    <p class="warning">⚠️ 注意：外网地址对所有人开放，请谨慎分享</p>
+                    <div class="ngrok-stats">
+                        <span id="ngrokUptime">运行时间: -</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 状态消息 -->
+        <div id="statusMessage" style="display: none;"></div>
+
+        <!-- 文件上传区域 -->
+        <div class="upload-area" id="dropZone">
+            <h3>📁 选择或拖拽文件到这里</h3>
+            <p>支持格式: Markdown (.md), Word (.docx), Excel (.xlsx, .xls), CSV (.csv)</p>
+            <button class="upload-btn" onclick="document.getElementById('fileInput').click()">
+                选择文件
+            </button>
+            <button class="upload-btn" onclick="document.getElementById('multiFileInput').click()">
+                批量选择
+            </button>
+            <input type="file" id="fileInput" class="file-input" accept=".md,.markdown,.docx,.doc,.xlsx,.xls,.csv">
+            <input type="file" id="multiFileInput" class="file-input" accept=".md,.markdown,.docx,.doc,.xlsx,.xls,.csv" multiple>
+        </div>
+
+        <!-- 转换进度 -->
+        <div id="progressSection" style="display: none;">
+            <h3>转换进度</h3>
+            <div id="progressList"></div>
+        </div>
+
+        <!-- 已转换文件列表 -->
+        <div class="file-list">
+            <h3>📄 已转换文件</h3>
+            <div id="fileList">
+                <p>加载中...</p>
+            </div>
+            <button class="btn" onclick="refreshFileList()">刷新列表</button>
+            <button class="btn" onclick="cleanupOldFiles()">清理旧文件</button>
+        </div>
+
+        <!-- 支持的格式信息 -->
+        <div style="margin-top: 40px; padding-top: 20px; border-top: 1px solid #d0d7de;">
+            <h3>ℹ️ 使用说明</h3>
+            <ul>
+                <li><strong>Markdown:</strong> 支持代码高亮、表格、链接等</li>
+                <li><strong>Word文档:</strong> 保持格式、图片、表格等</li>
+                <li><strong>Excel:</strong> 支持多工作表、表格数据</li>
+                <li><strong>CSV:</strong> 转换为HTML表格格式</li>
+            </ul>
+
+            <h4>API 接口</h4>
+            <ul>
+                <li><code>POST /api/convert</code> - 单文件转换</li>
+                <li><code>POST /api/convert-batch</code> - 批量转换</li>
+                <li><code>GET /api/files</code> - 获取文件列表</li>
+                <li><code>GET /api/status</code> - 服务状态</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+{
+  "name": "file-converter",
+  "version": "1.0.0",
+  "description": "Local web service for converting doc, md, xls files to HTML with multi-device access support",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "nodemon src/app.js",
+    "cli": "node src/cli/index.js"
+  },
+  "bin": {
+    "file-converter": "./src/cli/index.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "multer": "^1.4.5-lts.1",
+    "markdown-it": "^13.0.2",
+    "highlight.js": "^11.9.0",
+    "mammoth": "^1.6.0",
+    "xlsx": "^0.18.5",
+    "qrcode": "^1.5.3",
+    "commander": "^11.1.0",
+    "cors": "^2.8.5",
+    "path": "^0.12.7",
+    "fs-extra": "^11.1.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "keywords": [
+    "file-converter",
+    "markdown",
+    "docx",
+    "excel",
+    "html",
+    "web-service",
+    "cli"
+  ],
+  "author": "Abble",
+  "license": "MIT"
+}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{title}}</title>
+  <link rel="stylesheet" href="/css/github.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
+</head>
+<body>
+  <div class="container {{style}}">
+    {{content}}
+  </div>
+
+  <script>
+    // 为Excel表格添加交互功能
+    function showSheet(sheetName) {
+      // 隐藏所有工作表
+      document.querySelectorAll('.sheet-content').forEach(sheet => {
+        sheet.style.display = 'none';
+      });
+
+      // 显示选中的工作表
+      const targetSheet = document.getElementById('sheet-' + sheetName);
+      if (targetSheet) {
+        targetSheet.style.display = 'block';
+      }
+
+      // 更新标签状态
+      document.querySelectorAll('.sheet-tab').forEach(tab => {
+        tab.classList.remove('active');
+      });
+
+      // 添加active类到点击的标签
+      event.target.classList.add('active');
+    }
+
+    // 页面加载完成后的初始化
+    document.addEventListener('DOMContentLoaded', function() {
+      // 为表格添加响应式支持
+      const tables = document.querySelectorAll('table');
+      tables.forEach(table => {
+        if (!table.parentNode.classList.contains('table-wrapper')) {
+          const wrapper = document.createElement('div');
+          wrapper.className = 'table-wrapper';
+          table.parentNode.insertBefore(wrapper, table);
+          wrapper.appendChild(table);
+        }
+      });
+
+      // 添加打印支持
+      const style = document.createElement('style');
+      style.textContent = `
+        @media print {
+          .container { max-width: none; margin: 0; padding: 0; }
+          .sheet-tabs { display: none; }
+          .sheet-content { display: block !important; }
+          .sheet-content:not(:first-child) { page-break-before: always; }
+        }
+      `;
+      document.head.appendChild(style);
+    });
+  </script>
+</body>
+</html>
